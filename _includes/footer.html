@@ -1,0 +1,9 @@
+<footer class="site-footer">
+  <p class="footer-links">
+    <a href="mailto:{{ site.email }}">Email</a>
+    <a href="{{ site.links.linkedin }}">LinkedIn</a>
+    <a href="{{ site.links.github }}">GitHub</a>
+    <a href="{{ site.links.cv | relative_url }}">CV</a>
+  </p>
+  <p class="footer-meta">&copy; {{ site.time | date: '%Y' }} {{ site.title }}</p>
+</footer>

@@ -1,0 +1,1 @@
+<label for="sn-{{ include.id }}" class="sn-ref"></label><input type="checkbox" id="sn-{{ include.id }}" class="sn-toggle"><span class="sidenote">{{ include.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>

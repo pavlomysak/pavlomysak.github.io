@@ -1,52 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta name="google-site-verification" content="_EnFkcOJxfT8dSfPz_P3H7uMkcOJHFM3rPt5v6gH6U8" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ site.title }}</title>
+---
+layout: base
+---
+<section class="row masthead">
+  <div class="margin">
+    <figure class="portrait">
+      <img src="{{ '/assets/headshot.jpg' | relative_url }}" alt="Portrait of {{ site.title }}" width="1110" height="1327">
+    </figure>
+    <p class="contact-links">
+      <a href="mailto:{{ site.email }}">Email</a>
+      <a href="{{ site.links.linkedin }}">LinkedIn</a>
+    </p>
+  </div>
+  <div class="body">
+    <h1 class="name">{{ site.title }}</h1>
+    <p class="role">{{ page.role | smartify }}</p>
+    <p class="lede">{{ page.lede | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  </div>
+</section>
 
-    <meta name="description" content="{{ site.description | default: site.title }}">
-    <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}">
-    <meta name="theme-color" content="#555555">
+{{ content }}
 
-    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
-  </head>
+<section class="row" id="reading">
+  <div class="margin"><span class="label">Reading</span></div>
+  <div class="body">
+    {%- capture upd -%}Last updated {{ site.data.reading.updated | date: "%B %Y" }}{%- endcapture -%}
+    {%- capture open_tag -%}<span class="hint" tabindex="0" data-hint="{{ upd }}">{%- endcapture -%}
+    {%- capture close_tag -%}<span class="sr-only"> ({{ upd }})</span></span>{%- endcapture -%}
+    {{ page.reading_intro | markdownify | replace: '%/%', close_tag | replace: '%%', open_tag }}
+    {% for group in site.data.reading.groups %}
+    <div class="shelf">
+      <h3 class="label">{{ group.name }}</h3>
+      <ul class="books">
+        {% for b in group.items %}
+        <li>
+          <span class="book">{% if b.author %}<span class="author">{{ b.author }}</span>, {% endif %}{% if b.url %}<a href="{{ b.url }}"><cite>{{ b.title }}</cite></a>{% else %}<cite>{{ b.title }}</cite>{% endif %}{% if b.also %}; <cite>{{ b.also }}</cite>{% endif %}{% if b.note %} <span class="note">{{ b.note }}</span>{% endif %}</span>
+          <span class="thread">{{ b.thread }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+    {% if site.data.reading.favorites %}
+    <p class="further"><span class="label">Favorites</span> {{ site.data.reading.favorites }}</p>
+    {% endif %}
+  </div>
+</section>
 
-  <body>
-    <header>
-      <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
-      <p>{{ site.description }}</p>
-    </header>
+<section class="row" id="writing">
+  <div class="margin"><span class="label">Writing</span></div>
+  <div class="body">
+    <ul class="post-list">
+      {% for post in site.posts limit: 3 %}
+      <li>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <time class="label" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
 
-    <nav>
-      <a href="{{ '/' | relative_url }}" 
-         {% if page.url == '/' %}class="active"{% endif %}>Home</a>
-      <a href="{{ '/my-work/' | relative_url }}" 
-         {% if page.url contains '/my-work' %}class="active"{% endif %}>My Work</a>
-      <a href="{{ '/journals' | relative_url }}" 
-         {% if page.url contains '/journals' %}class="active"{% endif %}>Journal Entries</a>
-    </nav>
-
-    <main class="home-page">
-      <section class="home-intro">
-        <div class="intro-container">
-          <div class="intro-photo">
-            <img src="{{ '/assets/headshot.jpg' | relative_url }}" alt="Photo of {{ site.title }}">
-          </div>
-          <div class="intro-text">
-            {{ content | split:'<!--more-->' | first }}
-          </div>
-        </div>
-      </section>
-
-      <section class="home-content">
-        {{ content | split:'<!--more-->' | last }}
-      </section>
-    </main>
-
-    <footer>
-      © {{ site.time | date: '%Y' }} {{ site.title }}
-    </footer>
-  </body>
-</html>
+{% if page.contact %}
+<section class="row" id="contact">
+  <div class="margin"><span class="label">Contact</span></div>
+  <div class="body">{{ page.contact | markdownify }}</div>
+</section>
+{% endif %}

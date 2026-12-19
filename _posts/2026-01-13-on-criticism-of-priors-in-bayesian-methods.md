@@ -12,12 +12,13 @@ Before we grab the pitchforks, let’s take a closer look. Are these criticisms 
 
 ## 1. Let's talk bias
 
-Most frequentist guarantees, like unbiasedness or even the central limit theorem, are asymptotic. That means they only truly kick in when your sample size goes to infinity. In practice, “infinity” is usually larger than what you actually have. More importantly, the sample size required for those guarantees depends heavily on the specifics of your data and the problem you’re solving. So even if you tell me you have an MVUE (minimum variance unbiased estimator)... do you really?
+Many frequentist guarantees, like consistency or the normal approximations behind most confidence intervals, are asymptotic. That means they only truly kick in when your sample size goes to infinity. In practice, “infinity” is usually larger than what you actually have. More importantly, the sample size required for those guarantees depends heavily on the specifics of your data and the problem you’re solving. So even if you tell me your interval has 95% coverage... at your sample size, does it really?
 
 But what if your sample size truly is massive?
 
 Let's look at the posterior mean in a Bayesian normal model (with known variance, for simplicity): 
-$$ \mathbb{E}[\mu|x] = \frac{\kappa_0}{\kappa_0 + n} \mu_0 + \frac{n}{\kappa_0 + n} \bar{y} $$
+
+$$ \mathbb{E}[\mu|y] = \frac{\kappa_0}{\kappa_0 + n} \mu_0 + \frac{n}{\kappa_0 + n} \bar{y} $$
 
 where $n$ is our sample size, $\bar{y}$ is the sample mean (MLE here), $\mu_0$ is the prior mean, and $\kappa_0$ can be thought of as a pseudo sample size for the prior here.
 
@@ -43,7 +44,7 @@ Yes, you can use diffuse (uninformative) priors if you truly want a “raw” po
 
 ## 3. Let's talk assumptions
 
-One of the best things about Bayesian methods is that priors force you to be explicit about your assumptions. In Frequentist settings, parameters are treated as fixed, unknown constants that are often determined entirely by the likelihood and can range from $-\infty$ to $\infty$. That’s not assumption-free; it's a deliberate choice to leave plausibility unmodeled. 
+One of the best things about Bayesian methods is that priors force you to be explicit about your assumptions. In Frequentist settings, parameters are treated as fixed, unknown constants that are often estimated from the likelihood alone, with nothing said about which values are plausible. That’s not assumption-free; it's a deliberate choice to leave plausibility unmodeled. 
 
 Making assumptions explicit is both philosophically nice and practically safer. When priors are clearly specified, you can test them with prior predictive checks, reason about their impact, and adjust them if they’re implausible. When assumptions are implicit, it’s easier to overlook them and commit statistical malpractice without realizing it. 
 

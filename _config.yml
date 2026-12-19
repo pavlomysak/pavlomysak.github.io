@@ -1,11 +1,42 @@
 title: Pavlo Mysak
-Description: 'email: pavlomysak@gmail.com'
-theme: jekyll-theme-minimal
+description: Data scientist working on Bayesian statistics and causal inference for brand measurement.
+url: https://pavlomysak.github.io
+author: Pavlo Mysak
+email: pavlomysak@gmail.com
+lang: en
+
+# Large preview card when the site is shared
+twitter:
+  card: summary_large_image
+
+# Links used in the footer and elsewhere
+links:
+  linkedin: https://www.linkedin.com/in/pavlo-mysak/
+  github: https://github.com/pavlomysak
+  cv: /PavloMysak_Resume_DS_1226.pdf
 
 markdown: kramdown
 kramdown:
   math_engine: mathjax
   syntax_highlighter: rouge
+  input: GFM
+  hard_wrap: false
 
 plugins:
   - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-redirect-from
+
+defaults:
+  - scope: { type: posts }
+    values: { layout: post, math: true }
+  - scope: { path: "" }
+    values: { layout: page, image: /assets/og.png }
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .bundle
+  - "*.py"

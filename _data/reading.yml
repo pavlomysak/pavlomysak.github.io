@@ -1,0 +1,59 @@
+# Homepage reading list. Groups render in order.
+# Bump this whenever the list changes (shown on hover).
+updated: 2026-12-19
+groups:
+  - name: On the desk
+    items:
+      - author: Jay Cummings
+        title: Proofs
+        thread: Mathematics
+      - author: Søren Kierkegaard
+        title: Either/Or
+        thread: Philosophy
+      - title: Liberties
+        url: https://libertiesjournal.com
+        note: (quarterly)
+        thread: Essays
+  - name: Up next
+    items:
+      - author: Jay Cummings
+        title: Real Analysis
+        thread: Mathematics
+      - author: Sheldon Axler
+        title: Linear Algebra Done Right
+        thread: Mathematics
+      - author: Karl Popper
+        title: The Logic of Scientific Discovery
+        thread: Epistemology
+      - author: A. J. Ayer
+        title: Language, Truth and Logic
+        thread: Epistemology
+      - author: Immanuel Kant
+        title: Critique of Pure Reason
+        thread: Epistemology
+      - author: Ludwig Wittgenstein
+        title: On Certainty
+        thread: Epistemology
+  - name: Recently finished
+    items:
+      - author: Gelman et al.
+        title: Bayesian Workflow
+        thread: Statistics
+      - author: René Descartes
+        title: Meditations on First Philosophy
+        thread: Epistemology
+      - author: David Hume
+        title: An Enquiry Concerning Human Understanding
+        thread: Epistemology
+      - author: Aristotle
+        title: Nicomachean Ethics
+        thread: Ethics
+      - author: Søren Kierkegaard
+        title: Fear and Trembling
+        thread: Philosophy
+      - author: Albert Camus
+        title: The Myth of Sisyphus
+        also: The Stranger
+        thread: Philosophy
+# Favorite references
+favorites: "<cite>BDA3</cite>, Hoff, Hogg, Ding, Pearl, Bishop"

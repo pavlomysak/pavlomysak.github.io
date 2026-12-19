@@ -1,110 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ page.title }} | {{ site.title }}</title>
-
-    <meta name="description" content="{{ page.excerpt | default: site.description }}">
-
-    <!-- Minimal theme CSS -->
-    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
-
-    <!-- MathJax for LaTeX -->
-    <script>
-      MathJax = {
-        tex: {
-          inlineMath: [['$', '$'], ['\\(', '\\)']],
-          displayMath: [['$$', '$$'], ['\\[', '\\]']],
-          processEscapes: true
-        },
-        options: {
-          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-        }
-      };
-    </script>
-    <script id="MathJax-script" async
-      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-    </script>
-
-    <style>
-      body {
-        max-width: 800px;
-        margin: 2em auto;
-        padding: 0 1em;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        line-height: 1.6;
-      }
-
-      nav {
-        text-align: center;
-        margin-bottom: 2em;
-      }
-
-      nav a {
-        margin: 0 10px;
-        text-decoration: none;
-        color: #0366d6;
-      }
-
-      nav a:hover {
-        text-decoration: underline;
-      }
-
-      footer {
-        text-align: center;
-        margin-top: 3em;
-        color: #888;
-        font-size: 0.9em;
-      }
-
-      article h1 {
-        font-size: 2em;
-        margin-bottom: 0.2em;
-      }
-
-      article .post-meta {
-        color: #555;
-        font-size: 0.9em;
-        margin-bottom: 2em;
-      }
-    </style>
-  </head>
-
-  <body>
-    <header>
-      <h1 style="text-align:center; margin-bottom:0.3em;">
-        <a href="{{ '/' | relative_url }}" style="text-decoration:none; color:inherit;">
-          {{ site.title }}
-        </a>
-      </h1>
-      <p style="text-align:center; color:#555; margin-top:0;">
-        {{ site.description }}
-      </p>
-    </header>
-
-    <nav>
-      <a href="{{ '/' | relative_url }}" 
-         {% if page.url == '/' %}class="active"{% endif %}>Home</a>
-      <a href="{{ '/my-work/' | relative_url }}" 
-         {% if page.url contains '/my-work' %}class="active"{% endif %}>My Work</a>
-      <a href="{{ '/journals' | relative_url }}" 
-         {% if page.url contains '/journals' %}class="active"{% endif %}>Journal Entries</a>
-    </nav>
-
-    <main>
-      <article>
-        <h1>{{ page.title }}</h1>
-        <p class="post-meta">
-          {% if page.author %}By {{ page.author }} | {% endif %}
-          {{ page.date | date: "%B %d, %Y" }}
-        </p>
-        {{ content }}
-      </article>
-    </main>
-
-    <footer>
-      © {{ site.time | date: '%Y' }} {{ site.title }}
-    </footer>
-  </body>
-</html>
+---
+layout: base
+---
+{%- assign words = content | strip_html | number_of_words -%}
+<article class="post">
+  <header class="row post-head">
+    <div class="margin">
+      <span class="label"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time></span>
+      <span class="label muted">{{ words | divided_by: 220 | plus: 1 }} min read</span>
+    </div>
+    <div class="body">
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.subtitle %}<p class="lede">{{ page.subtitle }}</p>{% endif %}
+    </div>
+  </header>
+  <div class="row">
+    <div class="margin"></div>
+    <div class="body prose">
+      {{ content }}
+    </div>
+  </div>
+  <nav class="row post-foot" aria-label="Writing">
+    <div class="margin"></div>
+    <div class="body"><a href="{{ '/writing/' | relative_url }}">&larr; All writing</a></div>
+  </nav>
+</article>

@@ -1,0 +1,13 @@
+---
+layout: base
+---
+<article class="page">
+  <header class="row page-head">
+    <div class="margin"></div>
+    <div class="body">
+      <h1 class="page-title">{{ page.title }}</h1>
+      {% if page.lede %}<p class="lede">{{ page.lede | smartify }}</p>{% endif %}
+    </div>
+  </header>
+  {{ content }}
+</article>
