@@ -53,7 +53,7 @@ Led lab sessions for 60+ students in statistics, SQL, visualization and machine 
 
 <dl class="entries">
   <dt>Boston University</dt>
-  <dd>M.S. Data Science<span class="sub">Bayesian statistics, mathematical statistics, machine learning, deep learning</span></dd>
+  <dd>M.S. Data Science<span class="sub">Bayesian statistics, mathematical statistics, causal inference, machine learning, deep learning</span></dd>
   <dt>SUNY New Paltz</dt>
   <dd>B.S. Business Analytics, minor in Economics<span class="sub">Summa cum laude</span></dd>
 </dl>

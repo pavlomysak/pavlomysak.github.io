@@ -19,20 +19,11 @@ groups:
       - author: Jay Cummings
         title: Real Analysis
         thread: Mathematics
-      - author: Sheldon Axler
-        title: Linear Algebra Done Right
-        thread: Mathematics
       - author: Karl Popper
         title: The Logic of Scientific Discovery
         thread: Epistemology
       - author: A. J. Ayer
         title: Language, Truth and Logic
-        thread: Epistemology
-      - author: Immanuel Kant
-        title: Critique of Pure Reason
-        thread: Epistemology
-      - author: Ludwig Wittgenstein
-        title: On Certainty
         thread: Epistemology
   - name: Recently finished
     items:
@@ -45,12 +36,6 @@ groups:
       - author: David Hume
         title: An Enquiry Concerning Human Understanding
         thread: Epistemology
-      - author: Aristotle
-        title: Nicomachean Ethics
-        thread: Ethics
-      - author: Søren Kierkegaard
-        title: Fear and Trembling
-        thread: Philosophy
       - author: Albert Camus
         title: The Myth of Sisyphus
         also: The Stranger

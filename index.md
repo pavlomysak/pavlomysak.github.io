@@ -42,7 +42,7 @@ Mathematics has a way of producing that kind of beauty, and I try to build towar
 <div class="margin"><span class="label">Formation</span></div>
 <div class="body" markdown="1">
 
-I try to keep learning on purpose, and to bring whatever I learn back into the work. Lately that has meant going back to foundations. I've been through plenty of proof-based courses, but I wanted to learn the toolkit properly, so I'm working through Jay Cummings' *Proofs*. After that the list gets long: real analysis, revisiting linear algebra, graph theory, measure-theoretic probability, etc.
+I try to keep learning on purpose, and to bring whatever I learn back into the work. Lately that has meant going back to foundations. I've been through plenty of proof-based courses, but I wanted to learn the toolkit properly, so I'm working through Jay Cummings' *Proofs*. After that, real analysis and measure-theoretic probability are near the top of a list that keeps getting longer.
 
 It has also meant philosophy, mostly epistemology. Statistics is, at bottom, a theory of learning from evidence, and reading Descartes, Hume and Popper has made me think more carefully about what my models can and can't tell me.
 
